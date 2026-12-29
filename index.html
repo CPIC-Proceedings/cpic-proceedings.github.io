@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CPIC Proceedings Archive</title>
+<meta name="description" content="Searchable archive of the Central Plains Irrigation Conference proceedings, 1989 to 2020. Visitors search titles, authors and paper text, filter by year, topic, state or author, and read or save each paper as a PDF. The years are drawn as center pivot crop circles seen from the air. Also known as a conference proceedings library, digital repository or paper database.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="band top">
+  <nav aria-label="Main"><a href="#papers">Papers</a><a href="#authors">Authors</a><a href="#about">About</a></nav>
+  <h1>Central Plains Irrigation Conference Proceedings</h1>
+  <p id="lede">Every paper found from the conference held in turn by Colorado, Kansas and Nebraska.</p>
+  <form id="form" role="search">
+    <label for="q">Search titles, authors and paper text</label>
+    <div class="row"><input id="q" type="search" autocomplete="off" placeholder="Try “drip irrigation” or Lamm residue"><button>Search</button></div>
+  </form>
+</header>
+<section id="field" aria-label="Choose a year"></section>
+
+<main id="view-papers" class="band">
+  <div class="filters">
+    <label>Topic<select id="topic"><option value="">All topics</option></select></label>
+    <label>State<select id="state"><option value="">All states</option><option>Colorado</option><option>Kansas</option><option>Nebraska</option></select></label>
+    <label>Author<input id="author" list="authorlist" placeholder="Any author" autocomplete="off"></label><datalist id="authorlist"></datalist>
+    <label>Order<select id="sort"><option value="">Best match</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title</option></select></label>
+  </div>
+  <div class="status"><p id="count" role="status">Loading the table of contents…</p><button id="clear" class="plain" hidden>Clear all</button></div>
+  <p id="note" hidden></p>
+  <div id="list"></div>
+  <button id="more" hidden></button>
+</main>
+
+<main id="view-authors" class="band" hidden>
+  <h2>Authors</h2><p>Spellings that are clearly the same person, such as F. R. Lamm and Freddie Lamm, are counted together.</p>
+  <div id="authors"></div>
+</main>
+
+<main id="view-about" class="band" hidden>
+  <h2>About the conference and this archive</h2>
+  <div class="cols"><div>
+    <h3>The conference</h3>
+    <p>The first Central Plains Irrigation Short Course met on February 13 and 14, 1989, in Colby, Kansas. It grew out of irrigation committee meetings held at the 1988 summer meeting of the American Society of Agricultural Engineers. Danny Rogers, Israel Broner, Norman Klocke and Dale Heermann took part in the first planning meeting. To learn more about the History of the Central Plains Irrigation Association read <a href="#p2003-29">Heermann and Lamm (2003)</a>.</p>
+  </div><div>
+    <h3>The papers</h3>
+    <p>Papers from 1989 to 2023 are listed, for a total of <strong id="total">559 papers</strong>. No proceedings were available for these years:</p>
+    <ul id="gaps"><li>2013</li><li>2021</li><li>2022</li><li>2023</li></ul>
+    <p>Titles, authors and page numbers follow the printed tables of contents. Where a PDF differs from the index, the paper has a note. Topics were assigned from the words in each title, so treat them as a guide.</p>
+    <p>Most papers from 1989 to 2003 are scans. Their text was read by software and has some errors, mostly in tables and graphs, so a search can miss a word that is on the page.</p>
+  </div></div>
+</main>
+
+<footer class="band"><p id="foot"></p></footer>
+
+<dialog id="viewer" aria-labelledby="vt"><div class="vhead"><div><h2 id="vt"></h2><p id="vm"></p></div><button id="vx">Close</button></div>
+  <div class="vbar"><button id="vprev" aria-label="Previous page">◀</button><span id="vpg"></span><button id="vnext" aria-label="Next page">▶</button><button id="vout" aria-label="Zoom out">−</button><button id="vin" aria-label="Zoom in">+</button><button id="vsave" hidden>Save PDF</button><button id="vcite">Copy citation</button></div>
+  <p id="vn"></p><div id="vp" tabindex="0" aria-label="Pages"></div></dialog>
+<script src="app.js"></script>
+</body></html>
