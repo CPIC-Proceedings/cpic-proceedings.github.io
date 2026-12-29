@@ -11,7 +11,7 @@ let textDone = 0, textFiles = 0, textFailed = 0, shown = 60, results = [];
 const S = { q: '', year: 0, topic: '', state: '', author: '', sort: '' };
 
 // ---------- search ----------
-const terms = q => (fold(q).match(/"[^"]+"|[^\s"]+/g) || [])
+const terms = q => (fold(q).replace(/[“”„]/g, '"').match(/"[^"]+"|[^\s"]+/g) || [])
   .map(t => t.replace(/"/g, '').replace(/^[^a-z0-9#]+|[^a-z0-9]+$/g, '').trim()).filter(Boolean);
 const word = c => c !== undefined && /[a-z0-9]/.test(c);
 // Positions where a term starts a word. Terms of up to three letters (ET, SDI) must be the whole word.
@@ -85,7 +85,7 @@ function draw() {
   $('sort').options[0].hidden = !S.q; $('sort').value = S.sort || (S.q ? '' : 'new');
   const y = years.find(v => v.y === S.year);
   const n = results.length, filtered = S.q || S.topic || S.state || S.author || S.year;
-  $('count').textContent = y && !y.n0 ? `No papers for ${y.y}` : `${plural(n, 'paper')}${S.q ? ` for “${S.q}”` : ''}${S.author ? ` by ${S.author}` : ''}${S.year && !grouped ? ` in ${S.year}` : ''}`;
+  $('count').textContent = y && !y.n0 ? `No papers for ${y.y}` : `${plural(n, 'paper')}${S.q ? ` for ${/["“”]/.test(S.q) ? S.q : `“${S.q}”`}` : ''}${S.author ? ` by ${S.author}` : ''}${S.year && !grouped ? ` in ${S.year}` : ''}`;
   $('clear').hidden = !filtered;
   const scans = papers.filter(p => !p.s).length, notes = [];
   if (y && !y.n0) notes.push(y.n);
@@ -241,7 +241,7 @@ async function start(saved) {
   const held = years.filter(y => y.n0);
   $('lede').textContent = `${papers.length} papers from ${held.length} conferences, ${held[0].y} to ${held.at(-1).y}, held in turn by Colorado, Kansas and Nebraska.`;
   $('total').textContent = plural(papers.length, 'paper');
-  $('gaps').replaceChildren(...years.filter(y => !y.n0).map(y => el('li', { textContent: y.y })));
+  $('gaps').textContent = years.filter(y => !y.n0).map(y => y.y).join(', ').replace(/, (\d+)$/, ' and $1');
   $('foot').textContent = `${papers.filter(p => p.s).length} of ${papers.length} papers can be searched by their full text.`;
   field(); authorsPage(); if (saved?.S) Object.assign(S, saved.S);
   for (const k of ['q', 'topic', 'state', 'author', 'sort']) $(k).value = S[k];
